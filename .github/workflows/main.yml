@@ -7,12 +7,20 @@ on:
   pull_request:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      JEKYLL_BASEURL: /dev-portfolio-blog
     steps:
       - uses: actions/checkout@v7
 
@@ -21,9 +29,6 @@ jobs:
         with:
           ruby-version: '3.4'
           bundler-cache: true
-
-      - name: Install dependencies
-        run: bundle install
 
       - name: Check JavaScript syntax
         run: |
@@ -36,15 +41,24 @@ jobs:
             _layouts _includes assets _sass _config.yml README.md
 
       - name: Build site
-        run: bundle exec jekyll build --baseurl "$JEKYLL_BASEURL"
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
 
       - name: Build Docker image
         run: docker compose -f compose.yml build
 
-      - name: Deploy to sample-site
+      - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./_site
-          publish_branch: sample-site
+        uses: actions/upload-pages-artifact@v4
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
