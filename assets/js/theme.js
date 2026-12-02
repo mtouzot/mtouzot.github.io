@@ -7,7 +7,10 @@ const themeMap = {
   'sepia-dark': true
 };
 
-const buttons = document.querySelectorAll('#themeSelector button');
+const selector = document.getElementById('themeSelector');
+const toggle = document.getElementById('themeToggle');
+const options = document.getElementById('themeOptions');
+const buttons = document.querySelectorAll('#themeOptions button');
 
 function applyTheme(theme, save) {
   if (!themeMap[theme]) theme = 'default-light';
@@ -20,10 +23,39 @@ function applyTheme(theme, save) {
   }
 }
 
+function setOpen(open) {
+  options.hidden = !open;
+  toggle.hidden = open;
+  toggle.setAttribute('aria-expanded', String(open));
+  if (open) {
+    var current = options.querySelector('[aria-pressed="true"]') || buttons[0];
+    current.focus();
+  }
+}
+
+toggle.addEventListener('click', function () {
+  setOpen(true);
+});
+
 buttons.forEach(function (button) {
   button.addEventListener('click', function () {
     applyTheme(button.dataset.themeValue, true);
+    setOpen(false);
+    toggle.focus();
   });
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && !options.hidden) {
+    setOpen(false);
+    toggle.focus();
+  }
+});
+
+document.addEventListener('click', function (e) {
+  if (!options.hidden && !selector.contains(e.target)) {
+    setOpen(false);
+  }
 });
 
 var stored = null;

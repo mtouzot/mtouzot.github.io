@@ -1,8 +1,15 @@
-<div id="themeSelector" role="group" aria-label="Choix du thème">
-  <button type="button" data-theme-value="default-light" aria-label="Clair"></button>
-  <button type="button" data-theme-value="default-dark" aria-label="Sombre" title="Sombre"></button>
-  <button type="button" data-theme-value="solarized-light" aria-label="Solarized clair" title="Solarized clair"></button>
-  <button type="button" data-theme-value="solarized-dark" aria-label="Solarized sombre" title="Solarized sombre"></button>
-  <button type="button" data-theme-value="sepia-light" aria-label="Sépia clair"></button>
-  <button type="button" data-theme-value="sepia-dark" aria-label="Sépia sombre"></button>
+<div id="themeSelector">
+  <button type="button" id="themeToggle" aria-label="Changer de thème" aria-expanded="false" aria-controls="themeOptions">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/>
+    </svg>
+  </button>
+  <div id="themeOptions" role="group" aria-label="Choix du thème" hidden>
+    <button type="button" data-theme-value="default-light" aria-label="Clair" title="Clair"></button>
+    <button type="button" data-theme-value="default-dark" aria-label="Sombre" title="Sombre"></button>
+    <button type="button" data-theme-value="solarized-light" aria-label="Solarized clair" title="Solarized clair"></button>
+    <button type="button" data-theme-value="solarized-dark" aria-label="Solarized sombre" title="Solarized sombre"></button>
+    <button type="button" data-theme-value="sepia-light" aria-label="Sépia clair" title="Sépia clair"></button>
+    <button type="button" data-theme-value="sepia-dark" aria-label="Sépia sombre" title="Sépia sombre"></button>
+  </div>
 </div>
