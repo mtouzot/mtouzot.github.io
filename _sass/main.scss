@@ -188,6 +188,55 @@ select:focus-visible {
     }
     a {
       color: var(--primary-text-color);
+    nav {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        border-bottom: 2px solid  var(--primary-text-color);
+        h1 {
+            // align-self: flex-start;
+            font-size: 40px;
+            flex-grow: 2;
+            text-align: left;
+            margin: 10px;
+        }
+        ul {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            flex-grow: 5;
+            padding-inline-start: 0;
+            li {
+                padding: 0 20px;
+                list-style-type: none;
+                a {
+                    text-decoration : none;
+                    color: var(--primary-text-color);
+                    &:hover {
+                        border-bottom: 2px solid var(--primary-text-color);
+                        color: var(--primary-text-color);
+                    }
+                }
+                @include mediaQuery(phone-width) {
+                    text-align: center;
+                    padding: 0 10px;
+                }
+            }
+        }
+        @include mediaQuery(tablet-width) {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            ul {
+                justify-content: center;
+            }
+            h1 {
+                text-align: center;
+            }
+        }
     }
   }
 }
@@ -279,6 +328,15 @@ select:focus-visible {
       opacity: 0.8;
       margin-left: 20px;
     }
+    .blog-logo {
+      border-radius: 5%;
+      height: 25px;
+      width: 25px;
+      align-items: center;
+      display: inline-block;
+      position: relative;
+      transform: translateY(15%);
+    }
   }
 }
 .blogPage-categoryList {
@@ -305,3 +363,38 @@ select:focus-visible {
     margin: 10px 0px;
     overflow: auto;
   }
+}
+.profil-picture {
+  border-radius: 50%;
+  background-position: 40%;
+  opacity: 0.8;
+}
+
+footer {
+  text-align: center;
+  .logo {
+    border-radius: 5%;
+    height: 56px;
+    width: 56px;
+    align-items: center;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.625rem;   // rem(10px)
+  }
+
+  p {
+    text-decoration: none;
+    font-size: 1rem;          // rem(16px)
+    line-height: 1.5625rem;   // rem(25px)
+  }
+
+  a {
+    display: inline-block;
+    transition: all 0.3s ease;
+    text-decoration: none;
+
+    &.creator:hover {
+      text-decoration: underline;
+    }
+  }
+}
