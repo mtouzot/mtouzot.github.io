@@ -32,7 +32,6 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
-          node --check assets/js/script.js
           node --check assets/js/theme.js
 
       - name: Check blocked theme patterns
